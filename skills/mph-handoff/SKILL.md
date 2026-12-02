@@ -48,6 +48,8 @@ Only include steps that have material **and** whose module is on (RULES.md §3).
 
 If a step will need something the user must approve (a new decision file, a new topic), **ask it inside the plan** ("New decision file `01 Kararlar/Gönderim.md`?"), not after the work.
 
+**Big files? Ask before, not after.** If `mph-scan.py facts` prints `=== LARGE CHANGES` (a file over 50 MB, or more than 20 MB of media in this handoff), add **one line** to the plan, before `OK?`: `This handoff adds 34 MB of media; the largest is out/final.mp4 (31 MB). Commit it anyway? (yes / leave big files out / add them to .gitignore)`. GitHub refuses files over 100 MB, so a push would fail halfway: deciding here avoids that. "leave out" commits everything else; ".gitignore" appends those paths (append only). Never commit a file over 100 MB.
+
 **No git yet? Offer it once, rarely.** If the code folder is not inside a git repo (`mph-scan.py facts` says `not a git repo`), read the `Git:` line under `## Commit / backup` in `PROJECT.md`:
 - no line, or `not now` → add **one line** to the plan, before `OK?`, in the user's language:
   `No backup yet: this folder has no git. Start it? Every handoff then saves a version you can go back to, so a bad change (yours or the AI's) can always be undone. It stays on this computer. (yes / not now / never)`

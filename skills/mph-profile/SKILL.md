@@ -29,6 +29,7 @@ The agent knows the code and the project, but relearns **how to work with the us
 
 1. **Project first.** A new observation goes to the **project** profile. One project is not enough to know a habit is general.
 2. **Promotion at two projects.** When the same observation is in the project profiles of **two** projects, move it to the general profile and remove it from both project files. Say so: `🧭 [recipe-app] profile → general: "prefers tables over long text" (seen in recipe-app and cli-tool)`.
+   *Project-only install* (no `~/.handoff/` folder): there is no general profile. Keep everything in the project profile, never create `~/.handoff/` for it, and say once, when an item would be promoted: "seen in two projects; a general profile needs a normal install (`./install.sh`)".
 3. **The project wins.** If a project contradicts the general profile, write the exception in the project file under "Different from the general profile". Do not change the general profile for one project.
 4. **People change.** Update an item instead of piling up new ones: "Early on wanted step-by-step explanations; since 2026-12 prefers to move fast." Remove items that are no longer true.
 
@@ -62,7 +63,7 @@ The general profile uses the same shape with the headings **Communication**, **F
 ## Steps
 
 ### When reading (called by `mph-resume`)
-1. Read the general profile and the active project's profile (≤ ~55 lines together).
+1. Read the general profile (if `~/.handoff/working-style.md` exists) and the active project's profile (≤ ~55 lines together).
 2. Apply them quietly for the rest of the session. Do not recite them.
 
 ### When updating (called by `mph-handoff`, or when the user states a preference)

@@ -93,7 +93,7 @@ cd multiproject-handoff
 ./install.sh        # 查找本机上的 AI 工具并逐一安装
 ```
 
-**一分钟试用：** 在 [`examples/workspace/`](examples/workspace/) 中打开你的 AI 工具（四个已填好内容的项目，其中一个是论文），然后运行 `/mph-resume`。
+**一分钟试用：** 在 [`examples/workspace/`](examples/workspace/) 中打开你的 AI 工具（五个已填好内容的项目，其中有一篇论文和一个美食频道），然后运行 `/mph-resume`。
 
 **用在你的项目上：** 打开项目（或包含多个项目的文件夹、Obsidian 仓库），运行 `/mph-setup-project`。它会先看看周围：你已有的笔记（`TODO.md`、`docs/adr/`、状态笔记、调研文件夹……）会被**原地接管**，它只在一个屏幕上询问它推断不出的内容。之后：用 `/mph-resume` 开始会话，用 `/mph-handoff` 结束会话。在没有斜杠命令的工具中，只需说 "resume" 或 "handoff"。
 

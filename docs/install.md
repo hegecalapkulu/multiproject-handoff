@@ -47,7 +47,7 @@ Or choose:
 | Gemini CLI | `./install.sh --tool gemini` | `~/.gemini/skills/` |
 | Antigravity | `./install.sh --tool antigravity` | `~/.gemini/antigravity/skills/` |
 | Any other skills folder | `./install.sh --dir PATH` | `PATH` |
-| One project only | `./install.sh --project ~/code/app [--tool claude]` | `app/.agents/skills/` (or the tool's project folder) |
+| One project only | `./install.sh --project ~/code/app [--tool claude]` | the project's own skill folder for each tool on this machine (`app/.claude/skills/`, `app/.agents/skills/`, `app/.gemini/skills/`); **nothing outside the project** ([more](#one-project-only)) |
 | A tool without skill support (Cursor, Copilot, Windsurf…) | `./install.sh --agents-md ~/code` | skills to `~/.handoff/skills/` + a short block in `~/code/AGENTS.md` that tells the agent which file to follow for "resume", "handoff", … |
 
 Skill folders differ between tools and change between versions. If your tool doesn't see the skills, check its docs and use `--dir`. `--dry-run` shows what would happen without changing anything.
@@ -55,6 +55,17 @@ Skill folders differ between tools and change between versions. If your tool doe
 The installer **never deletes anything**, skips any existing skill with the same name, appends to `AGENTS.md` only once (never overwrites it), and `--update` refreshes only what it installed itself.
 
 Then open a project with your AI tool and say **"setup project"**.
+
+## One project only
+
+`./install.sh --project DIR` tries multiproject-handoff in one project without touching anything else:
+
+- Skills go to the project's own skill folder of each AI tool found on this machine: Claude Code → `DIR/.claude/skills/`, Gemini → `DIR/.gemini/skills/`, Codex and others → `DIR/.agents/skills/`. `--tool NAME` picks one. If no tool is found, it asks for `--tool` instead of guessing.
+- **Nothing is written outside `DIR`:** no shared files in `~/.handoff/`, no settings. The only exception: if you already have `~/.handoff/` from a normal install, the project's path is added to `~/.handoff/local-installs.txt`, so `--update` and `--uninstall` find it by themselves.
+- Everything works from the project's copy (each skill carries its own rules and scanner). Without `~/.handoff/` there is no general working-style profile (project profiles only), and the safety guard and long-conversation note, which live in your global Claude Code settings, are not set up.
+- Commit the skill folder and everyone who clones the project gets the skills without installing anything.
+
+Later: `./install.sh --project DIR --update` refreshes it; `./install.sh --uninstall --project DIR` moves it out.
 
 ## Uninstall
 

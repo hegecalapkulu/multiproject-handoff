@@ -93,7 +93,7 @@ cd multiproject-handoff
 ./install.sh        # encuentra las herramientas de IA de este equipo e instala para cada una
 ```
 
-**Pruébalo en un minuto:** abre tu herramienta de IA en [`examples/workspace/`](examples/workspace/) (cuatro proyectos de ejemplo, uno de ellos una tesis) y ejecuta `/mph-resume`.
+**Pruébalo en un minuto:** abre tu herramienta de IA en [`examples/workspace/`](examples/workspace/) (cinco proyectos de ejemplo, entre ellos una tesis y un canal de cocina) y ejecuta `/mph-resume`.
 
 **Úsalo en tu proyecto:** abre el proyecto (o toda una carpeta o bóveda de Obsidian con proyectos) y ejecuta `/mph-setup-project`. Primero mira alrededor: las notas que ya tienes (`TODO.md`, `docs/adr/`, una nota de estado, carpetas de investigación…) se **adoptan donde están**, y solo pregunta lo que no puede deducir, en una sola pantalla. A partir de ahí: `/mph-resume` para empezar una sesión, `/mph-handoff` para terminarla. En herramientas sin comandos de barra, basta con decir "resume" o "handoff".
 

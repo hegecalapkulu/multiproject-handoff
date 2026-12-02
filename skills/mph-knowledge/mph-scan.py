@@ -321,6 +321,45 @@ def facts(pm):
     since = [f"--since={d.isoformat()}"] if d else ["-10"]
     print(f"=== commits since the resume note ({d})\n" + (git(c, "log", "--oneline", *since) or "(none)"))
     print("=== branch / remote\n" + git(c, "branch", "--show-current") + " · " + (git(c, "remote") or "no remote"))
+    big = large_changes(c)
+    if big:
+        print("=== LARGE CHANGES (ask in the plan before committing)\n" + "\n".join(big))
+
+
+MEDIA_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".mkv", ".mp3",
+             ".wav", ".m4a", ".aac", ".flac", ".psd", ".ai", ".prproj", ".drp", ".zip"}
+
+
+def large_changes(code):
+    """What a commit of everything would add: files over 50 MB, and media over 20 MB in total.
+    Ignored files are not counted (git status leaves them out)."""
+    out = git(code, "status", "--porcelain", "-uall", "-z", "--", ".")
+    root = git(code, "rev-parse", "--show-toplevel")
+    if not out or not root:
+        return []
+    big, media, top = [], 0, []
+    for entry in out.split("\0"):
+        if len(entry) < 4 or entry[0] == "D" or entry[1] == "D":
+            continue
+        path = entry[3:]
+        f = Path(root) / path  # porcelain paths are relative to the repo root
+        try:
+            size = f.stat().st_size
+        except OSError:
+            continue
+        if size > 50 * 1024 * 1024:
+            big.append((size, path))
+        if f.suffix.lower() in MEDIA_EXT:
+            media += size
+            top.append((size, path))
+    lines = []
+    mb = lambda n: f"{n / 1024 / 1024:.1f} MB"
+    for size, path in sorted(big, reverse=True):
+        lines.append(f"over 50 MB: {path} ({mb(size)})" + ("  GITHUB REFUSES OVER 100 MB" if size > 100 * 1024 * 1024 else ""))
+    if media > 20 * 1024 * 1024:
+        size, path = max(top)
+        lines.append(f"media in this handoff: {mb(media)} in {len(top)} file{'s' if len(top) > 1 else ''}; largest {path} ({mb(size)})")
+    return lines
 
 
 def main():

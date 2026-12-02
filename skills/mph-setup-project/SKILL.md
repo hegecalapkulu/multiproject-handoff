@@ -40,6 +40,7 @@ Confirm the folder and the mode in one sentence before anything else.
   - knowledge: `docs/`, `research/`, meeting/interview notes, numbered folders like `02 Research/`;
   - settings that other skills use (a "project settings" note, `AGENTS.md`, `CLAUDE.md`): read, never change.
 - **Obsidian:** a `.obsidian/` folder in the working folder, the project or any parent folder means a vault. Hidden folders are skipped by many search tools, so check with `ls -a` on each of those folders.
+- **Media:** count images, video and audio (`png jpg jpeg gif webp mp4 mov webm mp3 wav m4a psd`) and video-project files (Remotion `remotion.config.*`, Premiere `.prproj`, DaVinci `.drp`, Final Cut `.fcpbundle`), with their total size, in one command (e.g. `find … | xargs du -ch`), skipping `.git` and `node_modules`. Note folders that hold renders or builds (`out/`, `render/`, `renders/`, `exports/`, `node_modules/`) and whether `.gitignore` already covers them.
 - **Name clashes:** if a `notes/` folder or a `PROJECT.md` already exists **without** the marker, it is the user's. Do not write into it; choose another notes folder (`.mph/` by default, or what the user prefers).
 
 ## 3. Understand the project, then show one screen
@@ -79,11 +80,13 @@ A few choices (Enter keeps the default):
   4. Your working-style notes stay on this computer only? yes
   5. Anything I must never do here? (e.g. "never touch dist/")
   6. Safety guard (blocks deleting files, rewriting git history, reading .env)? set up / skip
+  7. Media in git (24 images/videos, 38 MB): 1 all · 2 only small, files over 5 MB go to .gitignore · 3 none   (default: 2)
 
 OK?
 ```
 
 - **In adopt / adopt many, propose `obsidian` off** even inside a vault, and say why in a few words: it adds a header block and links to many existing notes. The user can switch it on later.
+- **Media question (7):** ask only if the project has many media files (about 10 or more) or a video-project file; otherwise leave it out. Say the count and total size. For a content project (video, design, audio) default to 2.
 - **Only ask what you could not work out.** If there is no Obsidian vault, do not mention Obsidian. If the guard is already set up on this machine, skip the guard question.
 - **Language:** always ask, with the default set to the language the user writes in (or, in adopt, the language of their existing notes). Show the five options and "other" exactly as above, each language in its own name; "other" takes any language the user types. In adopt many, ask once for all projects unless the user changes one.
 - In **adopt many**, show one compact block per project (found notes + proposal) and let the user accept all, or skip or change single projects.
@@ -94,10 +97,11 @@ OK?
 1. **`PROJECT.md`** in the notes folder, from `templates/PROJECT.md`. **First line: `<!-- mph:project <name> -->`.** If the project already has a settings note for other skills (for example a "project settings" note with a decision map, report rules or a backup command), add a line `- Also follow: <path to it>` at the top of `PROJECT.md`, and copy nothing from it: its rules then apply to every mph skill too. Write the chosen language under `## Language`. Write what you understood and the user's answers to the project questions under `## About` (a few lines; skip questions the user skipped). Fill `## Paths` with the adopted files (paths relative to the notes folder, e.g. `../TODO.md`), `## Modules`, check command, push, "Never" list, and the existing folders as decision and knowledge maps.
 2. **Only the files that do not exist yet**, from `templates/`: a resume note if none was adopted (filled from what you learned and the user's answers; "Next steps" left for the user), backlog, decisions, `daily/_template.md`. Never overwrite or move an existing file.
 3. **Adopted files keep their format.** Skills write into them following the style they already have (headings, language, numbering), and add only what they need.
-4. **Profile:** unless the user chose to share it, append `<notes folder>/working-style*.md` to the project's `.gitignore` (append only; create the file if missing).
-5. **adopt many:** write `PROJECTS.md` in the parent folder (one line per project; append only if it exists).
-6. **Guard:** if the user said "set up", follow the `mph-guard` skill.
-7. Commit the new files if the project is a git repo (only the files this skill created or changed).
+4. **Media and builds** (only if question 7 was asked): write the answer under `## Media` in `PROJECT.md` (`- In git: all` / `small (over 5 MB → .gitignore)` / `none`). Append to `.gitignore` (append only; create it if missing): render and build folders that exist and are not ignored yet (`out/`, `render/`, `renders/`, `exports/`, `node_modules/`), always; for `small`, every media file over 5 MB by path; for `none`, the media extensions (`*.mp4`, `*.mov`, `*.wav`…). Files already committed stay in git: say so in one line, never rewrite history. For a content project with no tests, suggest a **content check** for `## Check` instead of leaving it empty, e.g. a single-frame render (`npx remotion still <composition> out/check.png`), "every media file named in the scripts exists", or a broken-link check for a writing project.
+5. **Profile:** unless the user chose to share it, append `<notes folder>/working-style*.md` to the project's `.gitignore` (append only; create the file if missing).
+6. **adopt many:** write `PROJECTS.md` in the parent folder (one line per project; append only if it exists).
+7. **Guard:** if the user said "set up", follow the `mph-guard` skill.
+8. Commit the new files if the project is a git repo (only the files this skill created or changed).
 
 ## 5. Finish
 

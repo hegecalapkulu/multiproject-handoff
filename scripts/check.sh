@@ -30,7 +30,7 @@ n=$(ls "$T/.claude/skills" | wc -l | tr -d ' '); [ "$n" -eq "$(ls skills | wc -l
 [ -f "$T/.handoff/RULES.md" ] || { echo "installer did not place ~/.handoff/RULES.md"; fail=1; }
 [ -f "$T/.handoff/mph-context.py" ] || { echo "installer did not place the context hint"; fail=1; }
 [ -f "$T/.handoff/mph-guard.py" ] || { echo "installer did not place the guard script"; fail=1; }
-(cd examples/workspace && python3 ../../shared/mph-scan.py | grep -q "^PROJECTS 4") || { echo "scanner did not find the 4 example projects"; fail=1; }
+(cd examples/workspace && python3 ../../shared/mph-scan.py | grep -q "^PROJECTS 5") || { echo "scanner did not find the 5 example projects"; fail=1; }
 python3 scripts/test-guard.py >/dev/null || { echo "guard tests failed (run scripts/test-guard.py)"; fail=1; }
 for p in examples/workspace/*/; do
   find "$p" -maxdepth 3 -name PROJECT.md -exec head -1 {} \; | grep -q '^<!-- mph:project ' || { echo "example without marked PROJECT.md: $p"; fail=1; }

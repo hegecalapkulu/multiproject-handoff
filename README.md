@@ -64,7 +64,7 @@ Forgot a command? **`mph-menu`** shows them all.
 
 ## Not writing code?
 
-It works the same for a thesis, a research project, a book, client work or anything else you do with an AI assistant over many sessions. Decisions, sources, interviews and "where was I" are exactly what it keeps. You don't need git or tests: the notes are written either way, and the handoff offers version history once, in one line, which you can turn down for good. See the [`thesis` example](examples/workspace/thesis/).
+It works the same for a thesis, a research project, a book, client work or anything else you do with an AI assistant over many sessions. Decisions, sources, interviews and "where was I" are exactly what it keeps. You don't need git or tests: the notes are written either way, and the handoff offers version history once, in one line, which you can turn down for good. See the [`thesis`](examples/workspace/thesis/) and [`cooking-channel`](examples/workspace/cooking-channel/) examples. For video, design or audio projects, setup asks once whether media goes into git (big files stay out), and the handoff warns before committing a large file, so a push never fails halfway.
 
 ## Quick start
 
@@ -90,7 +90,7 @@ cd multiproject-handoff
 ./install.sh        # finds the AI tools on this machine and installs for each
 ```
 
-**Try it in one minute:** open your AI tool in [`examples/workspace/`](examples/workspace/) (four filled-in projects, one of them a thesis) and run `/mph-resume`.
+**Try it in one minute:** open your AI tool in [`examples/workspace/`](examples/workspace/) (five filled-in projects, among them a thesis and a cooking channel) and run `/mph-resume`.
 
 **Use it on your project:** open the project (or a whole folder or Obsidian vault of projects) and run `/mph-setup-project`. It looks around first: notes you already keep (`TODO.md`, `docs/adr/`, a status note, research folders…) are **adopted where they are**, and it asks only what it can't work out, on one screen. From then on: `/mph-resume` to start a session, `/mph-handoff` to end one. In tools without slash commands, just say "resume" or "handoff".
 
@@ -167,7 +167,7 @@ All skills read one shared [`RULES.md`](shared/RULES.md) first: how projects are
 | Gemini CLI | `./install.sh --tool gemini` → `~/.gemini/skills/` |
 | Antigravity | `./install.sh --tool antigravity` → `~/.gemini/antigravity/skills/` |
 | Any skills folder | `./install.sh --dir PATH` |
-| One project only | `./install.sh --project ~/code/app [--tool claude]` |
+| One project only, nothing outside it | `./install.sh --project ~/code/app [--tool claude]` |
 | No skill support (Cursor, Copilot, Windsurf…) | `./install.sh --agents-md ~/code` adds a short block to `AGENTS.md` |
 
 On Windows, run it from Git Bash (comes with Git for Windows) or WSL; see [Windows](docs/install.md#windows). Add `--dry-run` to see what would happen, `--update` to refresh. Skill folders differ between tools and versions; if your tool doesn't see the skills, check its docs and use `--dir`. [Details →](docs/install.md)

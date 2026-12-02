@@ -4,7 +4,8 @@
 #   ./install.sh                     install for every AI tool found on this machine
 #   ./install.sh --tool NAME         install for one tool: claude | codex | agents | gemini | antigravity
 #   ./install.sh --dir PATH          install into any skills folder you name
-#   ./install.sh --project DIR       install inside one project instead of your home folder
+#   ./install.sh --project DIR       install inside one project only: skills go to the project's
+#                                    own skill folders and nothing is written outside DIR
 #   ./install.sh --agents-md DIR     for tools without skill support: copy the skills to
 #                                    ~/.handoff/skills and add a short block to DIR/AGENTS.md
 #   ./install.sh --update            refresh skills this script installed before
@@ -24,7 +25,7 @@ SRC="$ROOT/skills"
 MARK=".multiproject-handoff"
 TOOL=""; DIR=""; PROJECT=""; AGENTS_DIR=""; UPDATE=0; DRY=0
 
-usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -133,7 +134,23 @@ if [ -n "$AGENTS_DIR" ]; then
 elif [ -n "$DIR" ]; then
   install_to "$DIR"
 elif [ -n "$PROJECT" ]; then
-  install_to "$(project_dir "${TOOL:-agents}")"
+  # Project-only install: the tool's own project folder, chosen from the tools on this
+  # machine (or --tool), never a guess; nothing outside the project is written.
+  if [ -n "$TOOL" ]; then
+    install_to "$(project_dir "$TOOL")"
+  else
+    found=0; agents_done=0
+    if [ -d "$HOME/.claude" ] || [ -d "$PROJECT/.claude" ]; then install_to "$(project_dir claude)"; found=1; fi
+    if [ -d "$HOME/.gemini" ] || [ -d "$PROJECT/.gemini" ]; then install_to "$(project_dir gemini)"; found=1; fi
+    if [ -d "$HOME/.codex" ] || [ -d "$HOME/.agents" ] || [ -d "$PROJECT/.agents" ]; then
+      install_to "$(project_dir agents)"; found=1
+    fi
+    if [ "$found" -eq 0 ]; then
+      echo "Which AI tool is this project for? No known tool folder found."
+      echo "Run again with --tool claude | codex | gemini | agents (e.g. ./install.sh --project \"$PROJECT\" --tool claude)."
+      exit 1
+    fi
+  fi
 elif [ -n "$TOOL" ]; then
   install_to "$(home_dir "$TOOL")"
 else
@@ -148,6 +165,39 @@ else
   fi
 fi
 
+remember_local() { # note a project-only install, but only in a ~/.handoff that already exists
+  list="$HOME/.handoff/local-installs.txt"
+  [ -d "$HOME/.handoff" ] || return 0
+  grep -qxF "$PROJECT" "$list" 2>/dev/null && return 0
+  [ "$DRY" -eq 1 ] || echo "$PROJECT" >> "$list"
+  echo "→ remembered in $list, so --update and --uninstall find this project by themselves"
+}
+
+update_local() { # --update with no target also refreshes the remembered project-only installs
+  list="$HOME/.handoff/local-installs.txt"
+  [ -f "$list" ] || return 0
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    for sub in .claude/skills .agents/skills .gemini/skills; do
+      [ -f "$p/$sub/mph-resume/$MARK" ] && install_to "$p/$sub"
+    done
+  done < "$list"
+}
+
+if [ -n "$PROJECT" ]; then
+  remember_local
+  echo
+  [ "$DRY" -eq 1 ] && echo "(dry run: nothing was changed)"
+  echo "$installed installed, $skipped skipped."
+  echo "Nothing was written outside $PROJECT (no shared files in ~/.handoff, no settings changed)."
+  echo "Without ~/.handoff: no general working-style profile (project profiles only); the safety guard and the"
+  echo "long-conversation note need a normal install (./install.sh) and are not set up."
+  echo "Later: ./install.sh --project \"$PROJECT\" --update  ·  ./install.sh --uninstall --project \"$PROJECT\""
+  echo "Next: open the project with your AI tool and run /mph-setup-project."
+  exit 0
+fi
+
+[ "$UPDATE" -eq 1 ] && update_local
 place_rules
 echo
 [ "$DRY" -eq 1 ] && echo "(dry run: nothing was changed)"

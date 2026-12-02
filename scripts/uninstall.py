@@ -16,7 +16,7 @@ import argparse, json, os, shutil, sys, time
 MARK = ".multiproject-handoff"
 HOME = os.path.expanduser("~")
 HANDOFF = os.path.join(HOME, ".handoff")
-OUR_FILES = ["RULES.md", "mph-guard.py", "mph-scan.py", "mph-context.py", "guard.conf"]
+OUR_FILES = ["RULES.md", "mph-guard.py", "mph-scan.py", "mph-context.py", "guard.conf", "local-installs.txt"]
 HOOK_SCRIPTS = ("mph-guard.py", "mph-context.py")
 
 
@@ -39,7 +39,12 @@ def skill_folders(a):
     roots = [os.path.join(HOME, x) for x in (
         ".claude/skills", ".codex/skills", ".agents/skills", ".gemini/skills",
         ".gemini/antigravity/skills", ".handoff/skills")]
-    for d in a.project:
+    try:  # project-only installs the installer remembered
+        with open(os.path.join(HANDOFF, "local-installs.txt"), encoding="utf-8") as fh:
+            remembered = [l.strip() for l in fh if l.strip()]
+    except OSError:
+        remembered = []
+    for d in list(dict.fromkeys(a.project + remembered)):
         roots += [os.path.join(d, x) for x in (".claude/skills", ".agents/skills", ".gemini/skills")]
     roots += a.dir
     found = []

@@ -93,7 +93,7 @@ cd multiproject-handoff
 ./install.sh        # bu bilgisayardaki AI araçlarını bulur ve her biri için kurar
 ```
 
-**Bir dakikada dene:** AI aracını [`examples/workspace/`](examples/workspace/) içinde aç (biri tez olmak üzere, içi dolu dört proje) ve `/mph-resume` çalıştır.
+**Bir dakikada dene:** AI aracını [`examples/workspace/`](examples/workspace/) içinde aç (aralarında bir tez ve bir yemek kanalı olan, içi dolu beş proje) ve `/mph-resume` çalıştır.
 
 **Kendi projende kullan:** projeyi (ya da projelerle dolu bir klasörü veya Obsidian kasasını) aç ve `/mph-setup-project` çalıştır. Önce etrafa bakar: zaten tuttuğun notlar (`TODO.md`, `docs/adr/`, bir durum notu, araştırma klasörleri…) **olduğu yerde sahiplenilir** ve sadece kendi çıkaramadığını tek ekranda sorar. Bundan sonra: oturumu başlatmak için `/mph-resume`, bitirmek için `/mph-handoff`. Slash komutu olmayan araçlarda "resume" ya da "handoff" demen yeterli.
 

@@ -28,6 +28,8 @@
 
 ## Check
 - Healthy when: `<your test / lint / build command>` passes.
+  <!-- No code? A content check works too: a single-frame render (`npx remotion still <id> out/check.png`),
+       "every media file named in the scripts exists", or a broken-link check for writing. -->
 - Quick check for `mph-resume` (optional, should take seconds): `<command>`
 
 ## Decisions (which decision goes where)
@@ -63,6 +65,9 @@
 - Links: markdown <!-- markdown (also works on GitHub) | wikilinks -->
 - Canvas: off <!-- on: also keep map.canvas up to date -->
 
+
+## Media
+- In git: all <!-- all · small (over 5 MB → .gitignore) · none. Handoff always warns before committing a file over 50 MB or more than 20 MB of media at once. -->
 
 ## Commit / backup
 - Handoff commits the notes and finished work. Push: `no` <!-- yes / no -->
