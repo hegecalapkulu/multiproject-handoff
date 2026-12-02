@@ -40,6 +40,7 @@ Confirm the folder and the mode in one sentence before anything else.
   - knowledge: `docs/`, `research/`, meeting/interview notes, numbered folders like `02 Research/`;
   - settings that other skills use (a "project settings" note, `AGENTS.md`, `CLAUDE.md`): read, never change.
 - **Obsidian:** a `.obsidian/` folder in the working folder, the project or any parent folder means a vault. Hidden folders are skipped by many search tools, so check with `ls -a` on each of those folders.
+- **Other skill systems:** look in the skill folders this tool reads (`~/.claude/skills/`, the project's `.claude/skills/`, `~/.codex/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) for skills that are **not ours** (no `.multiproject-handoff` file, name not starting with `mph-`) and do the same jobs. Read only the `name:` and `description:` lines; look for words like handoff, wrap up, resume, continue, daily log, report, decision, profile, devam notu, devir, günlük, karar. Note which job each one covers (handoff, daily log, decision, profile, suggestions) and which notes it writes (e.g. `Devam Notu.md`).
 - **Media:** count images, video and audio (`png jpg jpeg gif webp mp4 mov webm mp3 wav m4a psd`) and video-project files (Remotion `remotion.config.*`, Premiere `.prproj`, DaVinci `.drp`, Final Cut `.fcpbundle`), with their total size, in one command (e.g. `find … | xargs du -ch`), skipping `.git` and `node_modules`. Note folders that hold renders or builds (`out/`, `render/`, `renders/`, `exports/`, `node_modules/`) and whether `.gitignore` already covers them.
 - **Name clashes:** if a `notes/` folder or a `PROJECT.md` already exists **without** the marker, it is the user's. Do not write into it; choose another notes folder (`.mph/` by default, or what the user prefers).
 
@@ -81,11 +82,14 @@ A few choices (Enter keeps the default):
   5. Anything I must never do here? (e.g. "never touch dist/")
   6. Safety guard (blocks deleting files, rewriting git history, reading .env)? set up / skip
   7. Media in git (24 images/videos, 38 MB): 1 all · 2 only small, files over 5 MB go to .gitignore · 3 none   (default: 2)
+  8. Other skills here do the same jobs (devir ↔ handoff, gunluk-rapor ↔ daily log, karar-kaydi ↔ decisions).
+     Which ones run in this project? 1 only mph (recommended) · 2 only the others · 3 both
 
 OK?
 ```
 
 - **In adopt / adopt many, propose `obsidian` off** even inside a vault, and say why in a few words: it adds a header block and links to many existing notes. The user can switch it on later.
+- **Other skills question (8):** ask only if step 2 found skills that do the same jobs; name the pairs. Default 1: two systems writing the same notes give double logs and resume notes that drift apart.
 - **Media question (7):** ask only if the project has many media files (about 10 or more) or a video-project file; otherwise leave it out. Say the count and total size. For a content project (video, design, audio) default to 2.
 - **Only ask what you could not work out.** If there is no Obsidian vault, do not mention Obsidian. If the guard is already set up on this machine, skip the guard question.
 - **Language:** always ask, with the default set to the language the user writes in (or, in adopt, the language of their existing notes). Show the five options and "other" exactly as above, each language in its own name; "other" takes any language the user types. In adopt many, ask once for all projects unless the user changes one.
@@ -98,10 +102,24 @@ OK?
 2. **Only the files that do not exist yet**, from `templates/`: a resume note if none was adopted (filled from what you learned and the user's answers; "Next steps" left for the user), backlog, decisions, `daily/_template.md`. Never overwrite or move an existing file.
 3. **Adopted files keep their format.** Skills write into them following the style they already have (headings, language, numbering), and add only what they need.
 4. **Media and builds** (only if question 7 was asked): write the answer under `## Media` in `PROJECT.md` (`- In git: all` / `small (over 5 MB → .gitignore)` / `none`). Append to `.gitignore` (append only; create it if missing): render and build folders that exist and are not ignored yet (`out/`, `render/`, `renders/`, `exports/`, `node_modules/`), always; for `small`, every media file over 5 MB by path; for `none`, the media extensions (`*.mp4`, `*.mov`, `*.wav`…). Files already committed stay in git: say so in one line, never rewrite history. For a content project with no tests, suggest a **content check** for `## Check` instead of leaving it empty, e.g. a single-frame render (`npx remotion still <composition> out/check.png`), "every media file named in the scripts exists", or a broken-link check for a writing project.
-5. **Profile:** unless the user chose to share it, append `<notes folder>/working-style*.md` to the project's `.gitignore` (append only; create the file if missing).
-6. **adopt many:** write `PROJECTS.md` in the parent folder (one line per project; append only if it exists).
-7. **Guard:** if the user said "set up", follow the `mph-guard` skill.
-8. Commit the new files if the project is a git repo (only the files this skill created or changed).
+5. **Other skill systems** (only if question 8 was asked): write the answer under `## Other skill systems` in `PROJECT.md`, with the pairs and the notes the other system writes:
+   ```markdown
+   ## Other skill systems
+   - Here: only mph   <!-- only mph · only the others · both -->
+   - devir → mph-handoff · gunluk-rapor → mph-daily-log · karar-kaydi → mph-decision-log
+   - Their notes: `../Devam Notu.md` (mph-handoff warns if it changes)
+   ```
+   For **only mph**, add a short marked block to the project's `CLAUDE.md` (and `AGENTS.md` if the project has one; create `CLAUDE.md` only if the user uses Claude Code), so any agent routes the other commands to mph:
+   ```markdown
+   <!-- multiproject-handoff:routing:start -->
+   In this project the mph- skills handle sessions: for "devir" use mph-handoff, for "gunluk-rapor" mph-daily-log, for "karar-kaydi" mph-decision-log.
+   <!-- multiproject-handoff:routing:end -->
+   ```
+   Never edit, move or disable the other system's skills or settings files. For **only the others**, mph skills run only when called by name. For **both**, write nothing more.
+6. **Profile:** unless the user chose to share it, append `<notes folder>/working-style*.md` to the project's `.gitignore` (append only; create the file if missing).
+7. **adopt many:** write `PROJECTS.md` in the parent folder (one line per project; append only if it exists).
+8. **Guard:** if the user said "set up", follow the `mph-guard` skill.
+9. Commit the new files if the project is a git repo (only the files this skill created or changed).
 
 ## 5. Finish
 

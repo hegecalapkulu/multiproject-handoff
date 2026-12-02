@@ -50,7 +50,9 @@ If a step will need something the user must approve (a new decision file, a new 
 
 **Settings still true?** `PROJECT.md` is read first by every skill and overrides their defaults, so a stale line misleads every later session. Two cheap checks, one plan line only if something is found, nothing changed without a yes:
 - the scanner's `=== SETTINGS CHECK` (missing paths, no check command although the project now has build or test files, broken links): `Settings: 2 broken links, no check command (package.json found). Fix? (yes / later)`;
-- **only if a decision was made in this session:** compare it with the `## About` lines in `PROJECT.md`. If one contradicts it: `About says "mascot not chosen yet", today we chose the tea glass. Update it?`
+- **only if a decision was made in this session:** compare it with the `## About` lines in `PROJECT.md`. If one contradicts it: `About says "logo not chosen yet", today we chose the blue fox. Update it?`
+
+**Another system wrote too?** If `PROJECT.md` lists `Their notes:` under `## Other skill systems` and one of those files changed today (git status, or its date), add one plan line: `Devam Notu.md also changed today (another system's handoff?). Both may now say different things: continue, or stop and compare?`
 
 **Big files? Ask before, not after.** If `mph-scan.py facts` prints `=== LARGE CHANGES` (a file over 50 MB, or more than 20 MB of media in this handoff), add **one line** to the plan, before `OK?`: `This handoff adds 34 MB of media; the largest is out/final.mp4 (31 MB). Commit it anyway? (yes / leave big files out / add them to .gitignore)`. GitHub refuses files over 100 MB, so a push would fail halfway: deciding here avoids that. "leave out" commits everything else; ".gitignore" appends those paths (append only). Never commit a file over 100 MB.
 

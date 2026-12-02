@@ -104,6 +104,24 @@ def settings_plan():
     return path, data, removed
 
 
+ROUTING = ("<!-- multiproject-handoff:routing:start -->", "<!-- multiproject-handoff:routing:end -->")
+
+
+def routing_blocks(dirs):
+    """The routing block mph-setup-project writes into a project's CLAUDE.md / AGENTS.md."""
+    out = []
+    for d in dirs:
+        for name in ("CLAUDE.md", "AGENTS.md"):
+            f = os.path.join(d, name)
+            if not os.path.isfile(f):
+                continue
+            s = open(f, encoding="utf-8").read()
+            i, j = s.find(ROUTING[0]), s.find(ROUTING[1])
+            if i != -1 and j > i:
+                out.append((f, s[:i].rstrip("\n") + "\n" + s[j + len(ROUTING[1]):].lstrip("\n")))
+    return out
+
+
 def agents_blocks(a):
     out = []
     for d in a.agents_md:
@@ -121,7 +139,7 @@ def main():
     skills = skill_folders(a)
     ours, kept = handoff_files()
     spath, sdata, nhooks = settings_plan()
-    blocks = agents_blocks(a)
+    blocks = agents_blocks(a) + routing_blocks(a.project)
     backup = os.path.join(HOME, ".handoff-removed", time.strftime("%Y%m%d-%H%M%S"))
     short = lambda p: p.replace(HOME, "~", 1)
 

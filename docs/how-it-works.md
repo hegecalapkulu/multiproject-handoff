@@ -87,6 +87,14 @@ It keeps work **separated** by project automatically. It does not invent project
 
 What it won't do: break a big idea into several projects for you, or create a project without asking. You decide what a project is; it keeps them apart.
 
+## Already have your own handoff skills?
+
+Many people already keep their own skills, `CLAUDE.md` rules or note system that do some of the same jobs. Two systems writing the same notes give double logs and resume notes that drift apart, so `mph-setup-project` looks for skills that are not ours but do the same jobs (handoff, daily log, decisions, profile, suggestions) and asks once: **only mph** (recommended), **only the others**, or **both**.
+
+- **Only mph:** a short, marked routing block goes into the project's `CLAUDE.md` (and `AGENTS.md` if there is one), so "devir" or "wrap up" in that project runs `mph-handoff`. Your other skills and their settings are never edited; elsewhere they work as before. `./install.sh --uninstall --project DIR` removes the block again.
+- **The long-conversation note** suggests `mph-handoff` inside mph projects and your own command (`context_hint_command`) everywhere else.
+- **Double records:** if the other system's notes change on the same day, the handoff plan says so in one line.
+
 ## One question per session, not per command
 
 Once a project is chosen (by `mph-resume`, by the first skill that needs it, or by saying "let's work on cli-tool"), it is the session's **active project**. Every skill uses it without asking again, and every report starts with `[recipe-app]` so a wrong project is obvious. It changes only when you say "switch to landing-page" or `mph-resume landing-page`.

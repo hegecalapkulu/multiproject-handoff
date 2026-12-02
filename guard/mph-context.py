@@ -23,7 +23,9 @@ outright and wins. `context_hint_auto=off` turns the learning off. Until a model
 the fixed `context_hint_tokens` from ~/.handoff/guard.conf are used, default
 500000,800000. Set `context_hint=off` to disable.
 `context_hint_command` sets the command it suggests (default mph-handoff;
-use your own, e.g. /devir, if you hand off differently).
+use your own, e.g. /devir, if you hand off differently). Inside an mph project
+(a marked PROJECT.md in or above the working folder) it always suggests
+mph-handoff, unless that PROJECT.md says `- Here: only the others`.
 
 **Handoff reminder:** it also counts the file edits (Edit, Write, MultiEdit,
 NotebookEdit) since the last handoff in this session. When they reach
@@ -173,6 +175,35 @@ MODEL_ADVICE = (
     "If you cannot tell which model you are, ignore this entirely.")
 
 
+def project_command(cwd, default):
+    """The handoff command for the folder the session runs in: mph-handoff inside an mph
+    project (a marked PROJECT.md here, in a direct subfolder, or in a parent), else the
+    global setting. A project that chose `only the others` keeps the global one."""
+    if not cwd:
+        return default
+    d = os.path.abspath(cwd)
+    for _ in range(6):
+        cands = [os.path.join(d, "PROJECT.md")]
+        try:
+            cands += [os.path.join(d, n, "PROJECT.md") for n in os.listdir(d)
+                      if not n.startswith(".") and os.path.isdir(os.path.join(d, n))][:40]
+        except OSError:
+            pass
+        for p in cands:
+            try:
+                with open(p, encoding="utf-8", errors="replace") as f:
+                    text = f.read(20000)
+            except OSError:
+                continue
+            if text.startswith("<!-- mph:project"):
+                return default if "Here: only the others" in text else "mph-handoff"
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    return default
+
+
 def load_state():
     try:
         return json.load(open(STATE, encoding="utf-8"))
@@ -205,6 +236,7 @@ def main():
         save_state(state)
         out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": MODEL_ADVICE}}
     path = data.get("transcript_path", "")
+    c["context_hint_command"] = project_command(data.get("cwd", ""), c["context_hint_command"])
     size, model, compactions, edits = read_transcript(path, c["context_hint_command"])
     try:
         need = int(c["handoff_reminder_edits"])
