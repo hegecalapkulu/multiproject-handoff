@@ -37,6 +37,7 @@ Confirm the folder and the mode in one sentence before anything else.
   - backlog: `TODO.md`, `TASKS.md`, `BACKLOG.md`, `Backlog/`, `ROADMAP.md`;
   - decisions: `DECISIONS.md`, `docs/decisions/`, `docs/adr/`, `adr/`, folders named like "Decisions" or "Kararlar";
   - logs: daily/weekly report folders, `CHANGELOG.md` (only as a source, never as the daily log);
+  - lessons: files or sections like "lessons", "learnings", "post-mortem", "what went wrong", "dersler": propose them as `## Lessons` and the `lessons` module on;
   - knowledge: `docs/`, `research/`, meeting/interview notes, numbered folders like `02 Research/`;
   - settings that other skills use (a "project settings" note, `AGENTS.md`, `CLAUDE.md`): read, never change.
 - **Obsidian:** a `.obsidian/` folder in the working folder, the project or any parent folder means a vault. Hidden folders are skipped by many search tools, so check with `ls -a` on each of those folders.
@@ -76,7 +77,7 @@ Before I start, a few things the files didn't tell me (skip any):
 
 A few choices (Enter keeps the default):
   1. Language for notes and replies: 1 English · 2 Español · 3 中文 · 4 Português · 5 Türkçe · 6 other: ___   (default: English)
-  2. Modules: knowledge ✓ · profile ✓ · suggestions ✓ · obsidian ✗
+  2. Modules: knowledge ✓ · profile ✓ · suggestions ✓ · lessons ✗ · obsidian ✗
   3. Push after each handoff? no
   4. Your working-style notes stay on this computer only? yes
   5. Anything I must never do here? (e.g. "never touch dist/")
@@ -90,6 +91,7 @@ OK?
 
 - **In adopt / adopt many, propose `obsidian` off** even inside a vault, and say why in a few words: it adds a header block and links to many existing notes. The user can switch it on later.
 - **Other skills question (8):** ask only if step 2 found skills that do the same jobs; name the pairs. Default 1: two systems writing the same notes give double logs and resume notes that drift apart.
+- **Lessons module:** propose it on for content and creative projects (video, design, writing, prompts), where the same mistakes come back, and when lesson-like files were found; off otherwise.
 - **Media question (7):** ask only if the project has many media files (about 10 or more) or a video-project file; otherwise leave it out. Say the count and total size. For a content project (video, design, audio) default to 2.
 - **Only ask what you could not work out.** If there is no Obsidian vault, do not mention Obsidian. If the guard is already set up on this machine, skip the guard question.
 - **Language:** always ask, with the default set to the language the user writes in (or, in adopt, the language of their existing notes). Show the five options and "other" exactly as above, each language in its own name; "other" takes any language the user types. In adopt many, ask once for all projects unless the user changes one.

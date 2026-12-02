@@ -147,6 +147,7 @@ recipe-app/notes/
 | `mph-suggest-skill` | suggestions | on | Spots repeated manual work, suggests a project skill, remembers the answer. |
 | `mph-suggest-agent` | suggestions | on | Suggests a helper agent for heavy, noisy work. |
 | `mph-obsidian-map` | obsidian | off | Links notes, adds tags, keeps map notes and a Canvas. |
+| (in `mph-handoff`) | lessons | off | "What we won't do again", per kind of work: the handoff offers to log an unwanted result, a repeated one becomes a fixed rule that is read before that kind of work starts ([more](docs/knowledge.md#lessons)). |
 
 **Optional safety guard:** `mph-guard` sets up a Claude Code hook that *really* blocks deleting files, rewriting git history and reading `.env` secrets, and asks before commands you name (deploy, publish). You pick what it blocks; it changes your settings only after a yes. [More →](docs/install.md#safety-guard)
 

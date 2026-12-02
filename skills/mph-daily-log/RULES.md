@@ -49,10 +49,31 @@ Read `notes/PROJECT.md` of the active project before writing anything. Paths, ch
 - knowledge: on      # research, competitors, interviews… filed into topics
 - profile: on        # working-style notes (local by default)
 - suggestions: on    # one "want a skill for this?" question per handoff
+- lessons: off       # what not to do again, per kind of work (see below)
 - obsidian: off      # links, tags and map notes for Obsidian
 ```
 
 A missing line means the default above.
+
+**Lessons** (module `lessons`): the project's memory of "what we won't do again". `PROJECT.md` maps kinds of work to lesson files, in any names and places:
+
+```markdown
+## Lessons
+- deploy → lessons/deploy.md
+- image prompts → lessons/prompts.md
+```
+
+**Before starting a kind of work listed there, read the `## Fixed rules` section of its file and follow it** (only that section, not the log), in every skill and in ordinary work. A lesson file looks like this:
+
+```markdown
+# Lessons: deploy
+## Fixed rules
+- Run the migration before the deploy, never after. (seen 2×, 2026-11-28)
+## Log
+- 2026-11-30 · asked: deploy the fix · got: site down 4 min · why: migration ran after · lesson: migrate first
+```
+
+Lessons seen in two projects can move to `~/.handoff/lessons.md` (if that folder exists), whose fixed rules apply everywhere; ask first.
 
 **The user's own rules count as their yes.** If `PROJECT.md` (or a settings note it points to with `Also follow:`) already says how to handle a case, for example "if no decision file fits, open a new one in `01 Decisions/`", follow it without asking again. A user can still call a module skill by name when it is off; it then works once without switching itself on.
 

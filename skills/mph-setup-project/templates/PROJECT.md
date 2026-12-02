@@ -14,6 +14,7 @@
 - knowledge: on <!-- research, competitors, interviews… filed into topics -->
 - profile: on <!-- working-style notes; see "Working style" below -->
 - suggestions: on <!-- one "want a skill for this?" question per handoff -->
+- lessons: off <!-- what not to do again, per kind of work; see ## Lessons -->
 - obsidian: off <!-- links, tags and _map.md for Obsidian -->
 
 ## Paths
@@ -40,6 +41,10 @@
 <!-- Research, competitors, interviews, strategy… Topics are added here as the project grows
      (the knowledge skill proposes them; you approve). Any names, any language, any location. -->
 - <!-- e.g. Competitors → knowledge/competitors.md -->
+
+## Lessons
+<!-- Module "lessons": kinds of work → lesson files. Before that kind of work, the "Fixed rules" section is read and followed.
+- deploy → lessons/deploy.md -->
 
 ## Structure rules (optional)
 <!-- How you like your notes organized. Every skill follows these. Examples:

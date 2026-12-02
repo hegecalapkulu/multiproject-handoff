@@ -76,7 +76,8 @@ The answer goes with the plan's OK. See step 6 for what each answer does. Whenev
 | 5.4 Working style | module on and something new was clearly observed | `mph-profile` |
 | 5.5 Backlog + resume note | always | below |
 | 5.6 Obsidian map | module on | `mph-obsidian-map` (only the notes changed now) |
-| 5.7 Suggestion question | module on | below |
+| 5.7 Lessons | module on and a result was not what was asked | below |
+| 5.8 Suggestion question | module on | below |
 
 To read a linked skill, open `../<skill-name>/SKILL.md` next to this skill's folder (read all the needed ones in one step). If it is not there, look in the same skills folders RULES.md was searched in.
 
@@ -88,7 +89,15 @@ To read a linked skill, open `../<skill-name>/SKILL.md` next to this skill's fol
 - Backlog: remove finished items (they are in the daily log now), add new ones to the right section. **Items for another project go to that project's backlog**; mention them in the report.
 - Resume note: read it, rewrite it short (default ≤60 lines: Where we are · Tried, didn't work · Open questions · Next steps), "Last updated: YYYY-MM-DD" on top. The first line under "Where we are" feeds the dashboard: make it the most useful sentence. Anything removed from the note must already be in the log or a decision/knowledge file.
 
-**5.7 Suggestion question** (at most one per handoff)
+**5.7 Lessons** (module `lessons`)
+- **When:** something in this session came out other than asked and had to be redone, or the user said "don't do that again". Add **one plan line**: `Unwanted result today (the logo came out with text in it). Record a lesson? (yes / no)`. Nothing to record → no line.
+- **Where:** the lesson file mapped for that kind of work in `## Lessons` (read it first). No fitting kind → ask in the same line: `New lesson file for "image prompts": lessons/prompts.md?`
+- **Write** in the file's own shape (adopted files keep theirs), at the end of the log: date · asked · got · why · lesson. One line, plain words, no blame.
+- **Same lesson a second time** (a log line saying the same as an earlier one): offer to move it to `## Fixed rules`: `Second time for "migrate before deploy". Make it a fixed rule? (yes / no)`. Fixed rules over ~15: offer to merge similar ones. Never move or merge without a yes.
+- **Seen in two projects** (the same fixed rule in another project's lesson file, found as in RULES.md §1): offer to move it to `~/.handoff/lessons.md` (only if `~/.handoff/` exists). Ask first.
+- The resume note's "Tried, didn't work" keeps only the current story; a lesson that matters later belongs here, so it is not lost when the resume note is shortened.
+
+**5.8 Suggestion question** (at most one per handoff)
 Read `notes/SUGGESTIONS.md` and skim the last ~10 daily logs, one line each. If one pattern of repeated manual work (→ `mph-suggest-skill`) or heavy, noisy work (→ `mph-suggest-agent`) meets the rule of three and is not blocked by a past answer, add one line to the report: "You rebuilt test data by hand in 3 of the last 5 sessions. Want a skill for it? (yes / no / never / later)". Otherwise say nothing.
 
 ## 6. Commit and report

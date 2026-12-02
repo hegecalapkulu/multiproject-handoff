@@ -62,7 +62,7 @@ The chosen project becomes the active project.
 2. The resume note in full (path from `PROJECT.md`; default `RESUME.md` in the notes folder).
 3. Only the `## Now` section of `BACKLOG.md`.
 4. If the **profile** module is on: `~/.handoff/working-style.md` and the project's `notes/working-style*.md`. Apply them quietly; do not recite them.
-5. Note the **knowledge map** in `PROJECT.md` (topic names only). Open a topic file later, only when the work needs it.
+5. Note the **knowledge map** and, if the `lessons` module is on, the **lessons map** in `PROJECT.md` (names only; a lesson file's fixed rules are read when that kind of work starts, RULES.md §3). Open a topic file later, only when the work needs it.
 6. Quick health check, only if `PROJECT.md` defines one.
 7. **Drift check:** in a git repo, if there are commits newer than the note's "Last updated", say so in one line.
 8. **Missed handoff:** the scanner prints `=== NOT HANDED OFF` when work happened after the note (commits or unsaved changes in the project folder, or, without git, files changed after the note). By hand: `git log` and `git status` in the code folder, limited to the project folder.

@@ -43,6 +43,22 @@ How it grows:
 
 Nothing structural happens without your OK. Filing into an existing topic is automatic; new topics, splits, merges and archives are proposals.
 
+## Lessons
+
+Decisions say what you chose; knowledge says what you found out; the resume note says where you are. **Lessons** say what you won't do again. Switch the `lessons` module on in `PROJECT.md` and map kinds of work to lesson files:
+
+```markdown
+## Lessons
+- deploy → lessons/deploy.md
+- thumbnails → lessons/thumbnails.md
+```
+
+- When something comes out other than asked, the handoff offers one line: *"Unwanted result today. Record a lesson?"* The lesson goes to the end of that file's log: date · asked · got · why · lesson.
+- The second time the same lesson shows up, it offers to make it a **fixed rule**. Fixed rules are read before that kind of work starts, in every tool, so they are not lost when a long conversation or a different agent forgets a line in `CLAUDE.md`.
+- A fixed rule found in two projects can move to `~/.handoff/lessons.md` and apply everywhere. Everything is asked first.
+
+Setup proposes the module for content and creative projects (video, design, writing, prompts), where the same mistakes tend to come back, and when it finds lesson-like files you already keep.
+
 ## Your structure, your rules
 
 The skills ship with defaults, not opinions you have to accept. Everything about how notes are organized lives in each project's `PROJECT.md`, and every skill follows it:
