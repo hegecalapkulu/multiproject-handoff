@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Fewer false broken links:** the settings check no longer reports example links: links inside code (`` `[[daily/YYYY-MM-DD]]` ``), in HTML comments, in template files, or with placeholders (`YYYY`, `...`, `<name>`). Found by adopting two real Obsidian projects.
+- **Fewer false broken links:** the settings check no longer reports example links: links inside code (`` `[[daily/YYYY-MM-DD]]` ``), in HTML comments, in template files, or with placeholders (`YYYY`, `...`, `<name>`); links with encoded spaces (`My%20Note.md`) are read correctly. Found by adopting two real Obsidian projects.
 
 ## 0.9.0 (2026-12-02)
 

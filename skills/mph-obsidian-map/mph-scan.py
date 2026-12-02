@@ -13,6 +13,7 @@ import datetime as dt
 import os
 import re
 import subprocess
+from urllib.parse import unquote
 import sys
 from pathlib import Path
 
@@ -431,7 +432,7 @@ def broken_links(i):
             t = m.group(1)
             if t.startswith(("http:", "https:", "mailto:")) or PLACEHOLDER.search(t):
                 continue
-            target = (f.parent / t).resolve()
+            target = (f.parent / unquote(t.split("#")[0])).resolve()
             if not target.exists() and (inside or project_dirs & {x.lower() for x in Path(t).parts}):
                 found.append((f, t))
         for m in LINK_WIKI.finditer(text):

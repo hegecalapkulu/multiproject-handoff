@@ -110,11 +110,12 @@ L=$(mktemp -d); cp -R examples/workspace/cli-tool "$L/app"
 grep -q "media in this handoff: 21.0 MB" "$L/out.txt" || { echo "scanner missed large media"; fail=1; }
 grep -q "^project day: " "$L/out.txt" || { echo "scanner printed no project day"; fail=1; }
 sed -i.bak 's/- Healthy when: `cargo test` passes./- Healthy when: (later)/' "$L/app/notes/PROJECT.md"
-printf -- '- [gone](../nowhere.md)\n- example: `[[daily/YYYY-MM-DD]]` and [[app/notes/...|x]]\n' >> "$L/app/notes/RESUME.md"
+echo note > "$L/app/notes/My Note.md"
+printf -- '- [gone](../nowhere.md)\n- [spaced](My%%20Note.md#top)\n- example: `[[daily/YYYY-MM-DD]]` and [[app/notes/...|x]]\n' >> "$L/app/notes/RESUME.md"
 printf -- '# day\n[[daily/YYYY-MM-DD|prev]] [x](../missing-in-template.md)\n' > "$L/app/notes/_template.md"
 (cd "$L" && python3 "$ROOT/shared/mph-scan.py" load cli-tool) > "$L/load.txt"
 grep -q "no check command, but the project now has package.json" "$L/load.txt" || { echo "settings check missed the new build file"; fail=1; }
 grep -q "broken link: .*nowhere.md" "$L/load.txt" || { echo "settings check missed a broken link"; fail=1; }
-! grep -q "broken link: .*\(YYYY\|\.\.\.\|missing-in-template\)" "$L/load.txt" || { echo "settings check flags example links"; fail=1; }
+! grep -q "broken link: .*\(YYYY\|\.\.\.\|missing-in-template\|My%20Note\)" "$L/load.txt" || { echo "settings check flags example links"; fail=1; }
 (cd examples/workspace && ! python3 ../../shared/mph-scan.py load recipe-app | grep -q "SETTINGS CHECK") || { echo "settings check flags the examples"; fail=1; }
 [ "$fail" -eq 0 ] && echo "all checks passed" || { echo "checks failed"; exit 1; }
