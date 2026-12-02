@@ -1,4 +1,4 @@
-<!-- multiproject-handoff RULES v0.3.0 -->
+<!-- multiproject-handoff RULES v0.4.0 -->
 # multiproject-handoff: shared rules
 
 Every `mph-*` skill follows these rules. They are kept in one file so every skill, in every tool, applies them the same way.

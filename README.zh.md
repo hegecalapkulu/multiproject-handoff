@@ -8,7 +8,7 @@
 
 <p align="center">
 <a href="https://github.com/hegecalapkulu/multiproject-handoff/actions/workflows/check.yml"><img src="https://github.com/hegecalapkulu/multiproject-handoff/actions/workflows/check.yml/badge.svg" alt="测试"></a>
-<img src="https://img.shields.io/badge/version-0.8.1-blue" alt="版本 0.8.1">
+<img src="https://img.shields.io/badge/version-0.9.0-blue" alt="版本 0.9.0">
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT 许可证">
 <img src="https://img.shields.io/badge/format-Agent%20Skills%20(SKILL.md)-orange" alt="Agent Skills">
 <img src="https://img.shields.io/badge/tested%20with-Claude%20Code%20·%20Codex-brightgreen" alt="已在 Claude Code 和 Codex 中测试">

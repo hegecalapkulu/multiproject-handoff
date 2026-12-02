@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 (2026-12-02)
+
+Seven improvements from using mph on a real content project (a video channel) for a week.
+
+- **Project-only install that keeps its word:** `./install.sh --project DIR` now writes nothing outside the project. Skills go to each tool's own project folder (`.claude/skills/` for Claude Code, `.gemini/skills/`, `.agents/skills/`); it asks for `--tool` instead of guessing. Nothing goes to `~/.handoff/` (unless that folder already exists, where the project is remembered so `--update` and `--uninstall` find it). Without `~/.handoff/`, profiles stay per project.
+- **Content and media projects:** setup counts media and asks once whether it goes into git (default for content projects: files over 5 MB stay out), keeps render and build folders out, and suggests a content check when there are no tests. The handoff asks before committing a file over 50 MB or more than 20 MB of media, so a push never fails halfway (GitHub refuses files over 100 MB). New made-up example: `cooking-channel`.
+- **Settings that stay true:** the scanner reports `PROJECT.md` paths that no longer exist, a missing check command although build or test files appeared, and broken links (also links elsewhere in an Obsidian vault that point into the project). Resume and handoff offer the fix in one line; after a decision, the handoff compares it with `## About`. Nothing changes without a yes.
+- **Living next to another skill system:** setup finds skills that are not ours but do the same jobs and asks once: only mph, only the others, or both. "Only mph" adds a marked routing block to the project's `CLAUDE.md`/`AGENTS.md` (removed by `--uninstall --project`) and never edits the other system. The long-conversation note suggests `mph-handoff` inside mph projects and your own command elsewhere. The handoff warns when the other system's notes changed the same day.
+- **Lessons module** ("what we won't do again"): kinds of work map to lesson files; their fixed rules are read before that kind of work starts, in every tool. The handoff offers to log an unwanted result, turns a repeated lesson into a fixed rule, and can move a rule seen in two projects to `~/.handoff/lessons.md`. Off by default; setup proposes it for content projects.
+- **Project day:** `## Time` in `PROJECT.md` sets the timezone (IANA name) and when the day starts (default 05:00). All dates use the project day, so a session that runs past midnight logs into the day it started, and a cloud session on UTC does not shift dates.
+- **Moving folders:** on request, setup plans a move on one screen (inside and outside links), moves with `git mv`, updates paths and links together and verifies 0 broken links. `mph-obsidian-map` can repair broken links.
+- Translations of the README still describe 0.8.1; `check.sh` notes it.
+
 ## 0.8.1 (2026-11-27)
 
 - **README in five languages:** English, Español, 中文, Português and Türkçe, linked from a language line at the top of each. Only the README is translated; the detailed docs stay in English. Each translation says the English README is the source and may run ahead of it, and `check.sh` warns (without failing) when a translation is older than the current version.
