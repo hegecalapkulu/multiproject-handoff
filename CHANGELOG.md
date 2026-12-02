@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fewer false broken links:** the settings check no longer reports example links: links inside code (`` `[[daily/YYYY-MM-DD]]` ``), in HTML comments, in template files, or with placeholders (`YYYY`, `...`, `<name>`). Found by adopting two real Obsidian projects.
+
 ## 0.9.0 (2026-12-02)
 
 Seven improvements from using mph on a real content project (a video channel) for a week.

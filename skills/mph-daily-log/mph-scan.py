@@ -397,6 +397,10 @@ def md_files(root, limit=3000):
     return out
 
 
+NOT_PROSE = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`|<!--.*?-->", re.S)
+PLACEHOLDER = re.compile(r"YYYY|AA-GG|MM-DD|\.\.\.|…|<[^>]*>")
+
+
 def broken_links(i):
     """Links in the notes (and, in a vault, links elsewhere that point into this project) whose
     target is gone, e.g. after a folder was moved by hand. No model needed."""
@@ -416,19 +420,24 @@ def broken_links(i):
     found = []
     for f in all_md:
         inside = notes in f.parents
+        if "template" in f.stem.lower():
+            continue  # templates hold example links on purpose
         try:
             text = f.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
+        text = NOT_PROSE.sub("", text)  # links shown as examples in code or comments
         for m in LINK_MD.finditer(text):
             t = m.group(1)
-            if t.startswith(("http:", "https:", "mailto:")):
+            if t.startswith(("http:", "https:", "mailto:")) or PLACEHOLDER.search(t):
                 continue
             target = (f.parent / t).resolve()
             if not target.exists() and (inside or project_dirs & {x.lower() for x in Path(t).parts}):
                 found.append((f, t))
         for m in LINK_WIKI.finditer(text):
             t = m.group(1)
+            if PLACEHOLDER.search(t):
+                continue
             if (inside or project_dirs & {x.lower() for x in t.split("/")}) and not wiki_ok(t):
                 found.append((f, "[[" + t + "]]"))
     return root, found
