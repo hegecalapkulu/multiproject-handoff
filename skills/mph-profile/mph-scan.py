@@ -303,6 +303,9 @@ def load(pm):
     if last and d:
         n = s[0] if s else 0
         print(f"\n=== DRIFT\nlast commit {last}; note {d.isoformat()}; commits after the note: {n}")
+    chk = settings_check(i)
+    if chk:
+        print("\n=== SETTINGS CHECK (offer fixes in one line; change nothing without a yes)\n" + "\n".join(chk))
     line = since_line(s)
     if line:
         print(f"\n=== NOT HANDED OFF\n{line}\n(the last session ended without mph-handoff; offer a catch-up from git)")
@@ -321,9 +324,119 @@ def facts(pm):
     since = [f"--since={d.isoformat()}"] if d else ["-10"]
     print(f"=== commits since the resume note ({d})\n" + (git(c, "log", "--oneline", *since) or "(none)"))
     print("=== branch / remote\n" + git(c, "branch", "--show-current") + " · " + (git(c, "remote") or "no remote"))
+    chk = settings_check(i)
+    if chk:
+        print("=== SETTINGS CHECK (one plan line; change nothing without a yes)\n" + "\n".join(chk))
     big = large_changes(c)
     if big:
         print("=== LARGE CHANGES (ask in the plan before committing)\n" + "\n".join(big))
+
+
+BUILD_FILES = ["package.json", "Makefile", "pyproject.toml", "setup.py", "Cargo.toml", "go.mod",
+               "pom.xml", "build.gradle", "Gemfile", "composer.json", "remotion.config.ts",
+               "remotion.config.js", "tests", "test", "__tests__", "spec"]
+LINK_MD = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s#]+\.md)(?:#[^)]*)?\)")
+LINK_WIKI = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
+
+
+def vault_root(notes):
+    """The Obsidian vault the notes live in (nearest parent with .obsidian), if any."""
+    for d in [notes, *notes.parents]:
+        if (d / ".obsidian").is_dir():
+            return d
+        if d == Path.home():
+            break
+    return None
+
+
+def md_files(root, limit=3000):
+    out, stack = [], [root]
+    while stack and len(out) < limit:
+        d = stack.pop()
+        try:
+            for c in d.iterdir():
+                if c.is_dir() and c.name not in SKIP and not c.name.startswith("."):
+                    stack.append(c)
+                elif c.suffix == ".md":
+                    out.append(c)
+        except OSError:
+            pass
+    return out
+
+
+def broken_links(i):
+    """Links in the notes (and, in a vault, links elsewhere that point into this project) whose
+    target is gone, e.g. after a folder was moved by hand. No model needed."""
+    notes, code = i["notes"], i["code"]
+    vault = vault_root(notes)
+    root = vault or notes
+    all_md = md_files(root)
+    names = {}
+    for f in all_md:
+        rel = f.relative_to(root).with_suffix("").as_posix()
+        names.setdefault(f.stem.lower(), []).append(rel.lower())
+    def wiki_ok(t):
+        t = t.strip().removesuffix(".md").lower()
+        stem = t.split("/")[-1]
+        return any(r == t or r.endswith("/" + t) for r in names.get(stem, []))
+    project_dirs = {notes.name.lower(), code.name.lower()}
+    found = []
+    for f in all_md:
+        inside = notes in f.parents
+        try:
+            text = f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for m in LINK_MD.finditer(text):
+            t = m.group(1)
+            if t.startswith(("http:", "https:", "mailto:")):
+                continue
+            target = (f.parent / t).resolve()
+            if not target.exists() and (inside or project_dirs & {x.lower() for x in Path(t).parts}):
+                found.append((f, t))
+        for m in LINK_WIKI.finditer(text):
+            t = m.group(1)
+            if (inside or project_dirs & {x.lower() for x in t.split("/")}) and not wiki_ok(t):
+                found.append((f, "[[" + t + "]]"))
+    return root, found
+
+
+def settings_check(i):
+    """PROJECT.md drifting from the project: paths that no longer exist, an empty check
+    although the project now has build or test files, and broken links."""
+    text, notes, code = i["text"], i["notes"], i["code"]
+    lines = []
+    in_paths = False
+    for ln in text.splitlines():
+        if ln.startswith("## "):
+            in_paths = ln.strip().lower() in ("## paths", "## yollar")
+            continue
+        if in_paths and ln.strip().startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) < 2:
+                continue
+            for rel in re.findall(r"`([^`]+)`", cells[1]):
+                if any(ch in rel for ch in "<>*") or "YYYY" in rel:
+                    continue
+                p = Path(os.path.expanduser(rel))
+                p = p if p.is_absolute() else (notes / p)
+                if not p.exists():
+                    lines.append(f"path in PROJECT.md does not exist: {cells[0]} → {rel}")
+    m = re.search(r"Also follow:\s*`?([^`\n]+)`?", text)
+    if m and not (notes / m.group(1).strip()).exists():
+        lines.append(f"'Also follow' file does not exist: {m.group(1).strip()}")
+    check = re.search(r"Healthy when:\s*(.*)", text)
+    empty = not check or "<your" in check.group(1) or "`" not in check.group(1)
+    if empty:
+        have = [b for b in BUILD_FILES if (code / b).exists()]
+        if have:
+            lines.append(f"no check command, but the project now has {', '.join(have[:3])}: suggest one for ## Check")
+    root, bad = broken_links(i)
+    for f, t in bad[:8]:
+        lines.append(f"broken link: {f.relative_to(root).as_posix()} → {t}")
+    if len(bad) > 8:
+        lines.append(f"... {len(bad) - 8} more broken links")
+    return lines
 
 
 MEDIA_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".mkv", ".mp3",

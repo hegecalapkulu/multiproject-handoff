@@ -67,6 +67,8 @@ The chosen project becomes the active project.
 7. **Drift check:** in a git repo, if there are commits newer than the note's "Last updated", say so in one line.
 8. **Missed handoff:** the scanner prints `=== NOT HANDED OFF` when work happened after the note (commits or unsaved changes in the project folder, or, without git, files changed after the note). By hand: `git log` and `git status` in the code folder, limited to the project folder.
 
+9. **Settings check:** the scanner prints `=== SETTINGS CHECK` when `PROJECT.md` no longer matches the project (a path that is gone, no check command although build or test files now exist, broken links, for example after a folder was moved by hand). By hand: skip this step.
+
 Do **not** read daily logs, decision files, topic files or code now.
 
 ## 3. Answer in at most 8 lines
@@ -83,5 +85,7 @@ Continue with that, or something else?
 **If the last session was not handed off** (step 2.8), add one line before the question, in the user's language:
 `⚠ The last session ended without a handoff (2 commits, latest: "Add remove item"). Catch the note up from git first? (yes / no)`
 On yes, run `mph-handoff quick` with the git facts as the source (commit messages and the diff, not memory), and add `(caught up from git)` after the date line so the next reader knows it was reconstructed. Then answer as above from the new note. On no, go on with the old note and do not ask again this session.
+
+**If the settings check found something** (step 2.9), add one line, the same way: `⚠ 3 broken links (a folder seems to have moved) and no check command. Fix them? (yes / later)`. On yes, fix only what was listed: correct the paths in `PROJECT.md` and the links (in the notes, and in the vault only links that point into this project), propose the check command and wait for its OK. Report what changed in one line.
 
 (Labels in the user's language.) **Hard limit: 8 lines, no extra paragraphs.** Each field is one line; drop empty fields. If the health check could not run, add at most one short line saying so. Do not explain which files you read or that the working style was loaded; just apply it.
