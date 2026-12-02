@@ -97,4 +97,22 @@ for t in README.*.md; do
   pv=$(python3 -c 'import json;print(json.load(open(".claude-plugin/plugin.json"))["version"])')
   [ "$tv" = "$pv" ] || echo "note: $t is a translation of v${tv:-?}, README is v$pv (update it when you can)"
 done
+# project-only install: skills in the project's Claude folder, nothing written outside it
+P=$(mktemp -d); mkdir -p "$P/home/.claude" "$P/proj"
+HOME="$P/home" ./install.sh --project "$P/proj" >/dev/null || fail=1
+[ -f "$P/proj/.claude/skills/mph-resume/SKILL.md" ] || { echo "--project did not use .claude/skills"; fail=1; }
+[ ! -e "$P/home/.handoff" ] || { echo "--project wrote to ~/.handoff"; fail=1; }
+# large changes, settings check and project day in the scanner
+L=$(mktemp -d); cp -R examples/workspace/cli-tool "$L/app"
+(cd "$L/app" && git init -q && git add -A && git -c user.name=t -c user.email=t@t commit -qm init && echo '{}' > package.json \
+  && python3 -c "open('clip.mp4','wb').truncate(21*1024*1024)")
+(cd "$L" && python3 "$ROOT/shared/mph-scan.py" facts cli-tool) > "$L/out.txt"
+grep -q "media in this handoff: 21.0 MB" "$L/out.txt" || { echo "scanner missed large media"; fail=1; }
+grep -q "^project day: " "$L/out.txt" || { echo "scanner printed no project day"; fail=1; }
+sed -i.bak 's/- Healthy when: `cargo test` passes./- Healthy when: (later)/' "$L/app/notes/PROJECT.md"
+printf -- '- [gone](../nowhere.md)\n' >> "$L/app/notes/RESUME.md"
+(cd "$L" && python3 "$ROOT/shared/mph-scan.py" load cli-tool) > "$L/load.txt"
+grep -q "no check command, but the project now has package.json" "$L/load.txt" || { echo "settings check missed the new build file"; fail=1; }
+grep -q "broken link: .*nowhere.md" "$L/load.txt" || { echo "settings check missed a broken link"; fail=1; }
+(cd examples/workspace && ! python3 ../../shared/mph-scan.py load recipe-app | grep -q "SETTINGS CHECK") || { echo "settings check flags the examples"; fail=1; }
 [ "$fail" -eq 0 ] && echo "all checks passed" || { echo "checks failed"; exit 1; }

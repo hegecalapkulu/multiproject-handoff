@@ -41,6 +41,29 @@ def parse_date(text):
 TODAY = dt.date.today()
 
 
+def project_now(text):
+    """(project day, local datetime, timezone name, day start) for a project.
+    `## Time` in PROJECT.md: `Timezone: Europe/Istanbul` (IANA name; summer time is handled)
+    and `Day starts at: 05:00` (default). Work before the day start belongs to the day before,
+    so a session that runs past midnight logs into the day it started."""
+    tzname = None
+    m = re.search(r"Timezone:\s*`?([A-Za-z_]+/[A-Za-z_/+-]+|UTC)`?", text)
+    now = dt.datetime.now().astimezone()
+    if m:
+        try:
+            from zoneinfo import ZoneInfo
+            now = dt.datetime.now(ZoneInfo(m.group(1)))
+            tzname = m.group(1)
+        except Exception:
+            tzname = None
+    start = dt.time(5, 0)
+    m = re.search(r"Day starts at:\s*`?(\d{1,2}):(\d{2})", text)
+    if m:
+        start = dt.time(int(m.group(1)) % 24, int(m.group(2)) % 60)
+    day = now.date() - dt.timedelta(days=1) if now.time() < start else now.date()
+    return day, now, tzname or (now.tzname() or "local"), start
+
+
 def read(p, limit=None):
     try:
         with open(p, encoding="utf-8", errors="replace") as f:
@@ -159,6 +182,14 @@ def git(code, *args):
         return ""
 
 
+def date_line(i):
+    day, now, tz, start = project_now(i["text"])
+    line = f"project day: {day.isoformat()} (now {now.strftime('%Y-%m-%d %H:%M')} {tz}, day starts {start.strftime('%H:%M')})"
+    if day != now.date():
+        line += f"  BEFORE DAY START: logs and dates go to {day.isoformat()}"
+    return line
+
+
 def since_note(i):
     """Work done after the resume note was last written, i.e. a session that
     ended without a handoff. Returns (commits, latest commit subject, uncommitted
@@ -266,7 +297,7 @@ def dashboard(projects):
     for pm in projects:
         i = project_info(pm)
         d, src = note_date(i["resume"])
-        age = (TODAY - d).days if d else None
+        age = (project_now(i["text"])[0] - d).days if d else None
         rows.append((d or dt.date.min, i, age, src))
     rows.sort(key=lambda r: r[0], reverse=True)
     print(f"PROJECTS {len(rows)} (today {TODAY.isoformat()})")
@@ -286,7 +317,8 @@ def dashboard(projects):
 
 def load(pm):
     i = project_info(pm)
-    print(f"# PROJECT {i['name']}\nnotes folder: {i['notes']}\ncode folder: {i['code']}\n")
+    print(f"# PROJECT {i['name']}\nnotes folder: {i['notes']}\ncode folder: {i['code']}")
+    print(date_line(i) + "\n")
     print("=== PROJECT.md\n" + i["text"].strip())
     m = re.search(r"Also follow:\s*`?([^`\n]+)`?", i["text"])
     if m:
@@ -315,6 +347,7 @@ def facts(pm):
     i = project_info(pm)
     c = i["code"]
     print(f"# FACTS {i['name']} (code: {c})")
+    print(date_line(i))
     if not git(c, "rev-parse", "--is-inside-work-tree"):
         print("not a git repo")
         return

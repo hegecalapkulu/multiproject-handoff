@@ -21,7 +21,7 @@ description: Write today's work log for the current project. Use at the end of a
 
 ## Steps
 
-1. Get today's date (YYYY-MM-DD).
+1. Get the **project day** (YYYY-MM-DD) as in RULES.md §3 "Dates" (the `project day:` line of `mph-scan.py load` / `facts`; before the day start, e.g. 01:30, it is still the day before). If the session clearly started on an earlier project day than the one it ends on, add one line under the heading: `Session: 28 Nov 21:10 – 29 Nov 01:40 (Europe/Istanbul)`.
 2. Read the template if there is one (`notes/daily/_template.md` or the one named in `PROJECT.md`). Otherwise use these headings: Done · Decisions · Learned · Blocked · Tomorrow.
 3. Fill the headings from today's conversation and the changes made.
 4. Write to today's file. If it already exists, **append**, never overwrite. If `PROJECT.md` has rules for new files (for example a link to the previous log), apply them.

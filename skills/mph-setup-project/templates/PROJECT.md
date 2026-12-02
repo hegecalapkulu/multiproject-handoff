@@ -74,6 +74,10 @@
 ## Media
 - In git: all <!-- all · small (over 5 MB → .gitignore) · none. Handoff always warns before committing a file over 50 MB or more than 20 MB of media at once. -->
 
+## Time
+- Timezone: <!-- IANA name, e.g. Europe/Istanbul; empty = this computer's. Set it for a team, or if the agent runs in the cloud (UTC) -->
+- Day starts at: 05:00 <!-- work before this hour counts for the day before -->
+
 ## Commit / backup
 - Handoff commits the notes and finished work. Push: `no` <!-- yes / no -->
 - Git: <!-- only when the folder has no git: handoff writes on / not now (asked again next handoff) / never -->

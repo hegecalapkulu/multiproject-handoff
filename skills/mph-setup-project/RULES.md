@@ -77,6 +77,8 @@ Lessons seen in two projects can move to `~/.handoff/lessons.md` (if that folder
 
 **The user's own rules count as their yes.** If `PROJECT.md` (or a settings note it points to with `Also follow:`) already says how to handle a case, for example "if no decision file fits, open a new one in `01 Decisions/`", follow it without asking again. A user can still call a module skill by name when it is off; it then works once without switching itself on.
 
+**Dates.** Every date a skill writes or compares (daily log file names, "Last updated", decision dates, "days ago", stale, missed handoff) uses the **project day** that `mph-scan.py load` / `facts` prints, not the machine's clock or UTC. `## Time` in `PROJECT.md` sets `Timezone:` (an IANA name like `Europe/Istanbul`; none = this computer's) and `Day starts at:` (default `05:00`): work before that hour belongs to the day before, so a session that runs past midnight logs into the day it started. When the scanner says `BEFORE DAY START`, say the date you use in the plan (`Daily log: 28 Nov (01:30, before the 05:00 day start)`); the user can change it. A team or a traveller always uses the project's timezone, so everyone writes to the same day. By hand: use the local date, and the day before if it is earlier than 05:00.
+
 ## 4. Reports
 
 - Every skill that writes notes starts its report with **`🧭 [project-name]`**, for example `🧭 [recipe-app] decision recorded`. A wrong project is then visible at once.
