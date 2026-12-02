@@ -98,6 +98,7 @@ When the user asks ("draw the project map"), or when `Canvas: on`: write `notes/
 - **Manually:** "link my notes", "update the map", "draw the project map", "obsidian-map".
 - **At handoff**, if `obsidian: on` under `## Modules`: only for the notes written or changed in this session (new links, frontmatter, the map note's changed lines). Not a full rebuild every time, so it stays fast.
 - **Full rebuild:** "rebuild the map" re-checks every note of the project.
+- **Repair broken links:** "fix broken links", or when the settings check (`mph-scan.py load`) lists broken links. Fix only links **in this project's notes** and links **elsewhere in the vault that point into this project**: find where the target went (same file name in its new folder), show the list (`Home.md: [[recipe-app/notes/RESUME]] → [[recipe-app/2-notes/RESUME]]`), and change them after OK. A target that exists nowhere is reported, not guessed. Run the check again and report how many are left.
 
 It does not run in the background. A skill runs when it is called; running it at each handoff keeps the map current without a background process.
 

@@ -128,9 +128,20 @@ OK?
 
 One short report: what was adopted, what was created and where, what was left untouched. Then: "From now on: `mph-resume` to start, `mph-handoff` to end, `mph-menu` for the rest."
 
+## Later: moving or renaming folders
+
+Only when the user asks ("move notes/ to 2-notes/", "rename the decisions folder", "reorganize the folders"). Setup itself never moves anything.
+
+1. **Plan first, one screen:** what moves where; which links change inside the project; which `PROJECT.md` paths change; which files **outside** the project change (in a vault: notes that link into this project, the home or map note; `CLAUDE.md` / `AGENTS.md` paths). Count them: `Moves 3 folders, updates 14 links in 6 notes and 2 outside the project. OK?`
+2. **After OK:** move with `git mv` (plain move without git), then update `PROJECT.md` paths, the links inside the project and the outside links in the same step. Only links that point at what moved; nothing else in the user's notes changes.
+3. **Check:** run `mph-scan.py load <name>`; its `=== SETTINGS CHECK` must show no missing path and no broken link. Report: `🧭 [name] moved 3 folders, 16 links updated, 0 broken links.` If something is still broken, list it; never claim 0 without running the check.
+4. Commit it as one change (`Move notes to 2-notes/`).
+
+Moved by hand (Finder, Obsidian)? `mph-resume` and `mph-handoff` notice it through the settings check and offer to fix the paths and links.
+
 ## Rules
 
-- Never move, rename, delete or reformat the user's files. Adopting means **mapping**, not migrating.
+- Never move, rename, delete or reformat the user's files on your own. Adopting means **mapping**, not migrating. Moving happens only through "Later: moving or renaming folders", when the user asks.
 - Never write into a file or folder that is not mapped in a marked `PROJECT.md`.
 - Understand before asking: read first, then ask only what the files left open (at most 5 project questions). Never ask what you could have read.
 - Ask at most one screen of questions; everything else has a default the user can change later in `PROJECT.md`.
